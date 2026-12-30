@@ -116,7 +116,7 @@ export default function Hero() {
             crafting solutions that make the simple feel{" "}
             <span className="font-serif-display italic font-normal text-foreground/80">
             beautiful
-          </span>{" "}
+          </span>
             .
           </motion.h1>
 

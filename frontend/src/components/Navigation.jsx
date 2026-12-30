@@ -33,7 +33,7 @@ export default function Navigation({ detailPage = false }) {
     >
       <div className="relative z-20 max-w-[1400px] mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
         <a
-          href={detailPage ? "/#intro" : "#intro"}
+          href="#intro"
           data-testid="nav-logo"
           className="font-heading font-bold tracking-tight text-base flex items-center gap-2"
         >
@@ -48,7 +48,7 @@ export default function Navigation({ detailPage = false }) {
           {navigation.map((item) => (
             <a
               key={item.id}
-              href={detailPage ? `/#${item.id}` : `#${item.id}`}
+              href={`#${item.id}`}
               data-testid={`nav-link-${item.id}`}
               className="text-sm text-muted-foreground hover:text-foreground transition-colors link-underline"
             >
@@ -113,7 +113,7 @@ export default function Navigation({ detailPage = false }) {
               {navigation.map((item) => (
                 <a
                   key={item.id}
-                  href={detailPage ? `/#${item.id}` : `#${item.id}`}
+                  href={`#${item.id}`}
                   data-testid={`mobile-nav-link-${item.id}`}
                   onClick={() => setOpen(false)}
                   className="text-base text-foreground/80 hover:text-foreground py-1"
@@ -122,8 +122,7 @@ export default function Navigation({ detailPage = false }) {
                 </a>
               ))}
               <a
-                href="/MojtabaMousavi-Productdesigner.pdf"
-                download="Mojtaba-Mousavi-Resume.pdf"
+                href="/MojtabaMousavi-Productdesigner.pdf" download="Mojtaba-Mousavi-Resume.pdf"
                 data-testid="mobile-download-resume"
                 className="mt-2 inline-flex items-center gap-2 text-sm font-medium"
               >

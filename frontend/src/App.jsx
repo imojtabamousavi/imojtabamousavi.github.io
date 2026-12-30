@@ -9,23 +9,36 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import CaseStudies from "./components/CaseStudies";
 import CaseStudyPage from "./components/CaseStudyPage";
+import FretaraGate from "./components/FretaraGate";
 import { caseStudies } from "./data/caseStudies";
-import { useEffect, useState } from "react";
+import { MotionConfig } from "framer-motion";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 function App() {
   const [hash, setHash] = useState(window.location.hash);
   useEffect(() => {
-    const onHashChange = () => { setHash(window.location.hash); if (window.location.hash.startsWith("#/case-studies/")) window.scrollTo(0, 0); };
+    const onHashChange = () => { setHash(window.location.hash); };
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
-  const slug = hash.startsWith("#/case-studies/") ? hash.slice("#/case-studies/".length) : null;
+  // The second pattern keeps links to the old addresses working.
+  const slug = hash.match(/^#(?:project-|\/case-studies\/)(.+)$/)?.[1] ?? null;
+  const lastSlug = useRef(null);
+  // Changing page: open a case study at its top, or land on the homepage section that was asked for.
+  useLayoutEffect(() => {
+    if (lastSlug.current === slug) return;
+    lastSlug.current = slug;
+    const target = !slug && hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+    if (target) target.scrollIntoView({ behavior: "instant" });
+    else window.scrollTo({ top: 0, behavior: "instant" });
+  }, [slug, hash]);
   const study = slug ? caseStudies.find(item => item.slug === slug) : null;
   return (
     <ThemeProvider>
+      <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-background text-foreground antialiased grain font-body" data-testid="app-root">
         <Navigation detailPage={Boolean(slug)} />
-        {slug ? <CaseStudyPage study={study} /> : <main>
+        {slug === "fretara" ? <FretaraGate /> : slug ? <CaseStudyPage study={study} /> : <main>
           <Hero />
           <CaseStudies />
           <Work />
@@ -35,6 +48,7 @@ function App() {
         </main>}
         <Footer />
       </div>
+      </MotionConfig>
     </ThemeProvider>
   );
 }

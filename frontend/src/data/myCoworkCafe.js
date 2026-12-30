@@ -1,13 +1,15 @@
-const image = (name) => `/case-studies/coworkcafe/${encodeURIComponent(name)}.png`;
+const image = (name) => `img/coworkcafe-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.webp`;
 
 export const myCoworkCafe = {
   slug: "my-cowork-cafe",
   title: "My Cowork Cafe",
   eyebrow: "Coworking app · Product case study · 2020",
   description: "Helping people find, reserve, and connect in coworking cafes.",
-  thumbnail: image("Thumbnail - Cowork Cafe"),
+  thumbnail: "img/coworkcafe-thumbnail.webp",
   thumbnailAlt: "My Cowork Cafe case study cover",
   thumbnailStyle: "artwork",
+  coverBackground: "#eeeef0",
+  coverLayers: ["img/coworkcafe-cover-1.webp", "img/coworkcafe-cover-2.webp", "img/coworkcafe-cover-3.webp"],
   thumbnailBackground: "#34466C",
   intro: "A mobile app for finding flexible places to work, booking a table, and meeting other coworkers.",
   heroImage: image("Header"),
@@ -19,7 +21,7 @@ export const myCoworkCafe = {
       about: "My Coworkcafé helps people work flexibly from cafes and coworking spaces nearby. The app combines place discovery, table reservations, food ordering, and a community for meeting other professionals.",
       role: "I researched user and business needs, identified pain points, planned the information architecture, and designed the mobile experience and design system.",
       contributions: ["User research", "User personas", "Business research", "Information architecture", "Wireframing", "UI design", "Design system", "Usability testing"],
-      metrics: [{ value: "2020", label: "Project year" }, { value: "30+", label: "Screens designed" }],
+      metrics: [{ value: "3", label: "Key screens redesigned after feedback" }, { value: "30+", label: "Screens designed" }],
     },
     {
       type: "research", title: "User personas",
@@ -29,6 +31,30 @@ export const myCoworkCafe = {
         { name: "Sara Angel", role: "Coffee shop owner · 32", need: "Increase reservations, revenue, and repeat visits. Empty tables, limited customer management tools, and low awareness of the cafe were key pain points." },
       ],
     },
+    { type: "wipe", title: "First version,", accent: "second thoughts", kicker: "Redesign", frame: "phone", tint: "#4198fd", start: 50, labels: ["Before", "After"], intro: "Feedback on the first version showed me where people got stuck. Drag across the phone to compare what I replaced with what I shipped.", items: [
+      { name: "Sign-up", before: "cw-sign-a", after: "cw-sign-b", title: "Let people in first", body: "People were frustrated at login. I simplified the form, added sign-in with Google, and let anyone look around as a guest." },
+      { name: "Cafe details", before: "cw-info-a", after: "cw-info-b", title: "Say what matters, bigger", body: "The essentials were hard to spot. I made the name, seats, and facilities bold, and moved them to the top." },
+      { name: "Checkout", before: "cw-check-a", after: "cw-check-b", title: "Show the booking one last time", body: "Many people got confused here and gave up. Now they can review the booking, add a discount code, and choose how to pay in one place." },
+    ] },
+    { type: "bookTable", title: "Book a table,", accent: "keep the receipt", kicker: "Reservation", intro: "Booking is a chain of small decisions. I gave each one its own screen and left payment until the end. Go through it and watch the receipt print.", steps: [
+      { image: "cw-places", title: "Find a place nearby", body: "Photos, ratings, and free seats come before addresses.", next: "Open a cafe" },
+      { image: "cw-details", title: "Check it fits your day", body: "Wifi, food, water, and parking at a glance.", next: "Book now", line: ["Place", "Boston coworking space"] },
+      { image: "cw-date", title: "Pick a day", body: "Days you can’t book are faded, so there are no dead ends.", next: "Choose a table", line: ["Day", "4 February"] },
+      { image: "cw-table", title: "Choose a table", body: "Each table lists what comes with it, from good light to free coffee.", next: "Add people", line: ["Table", "C, with good light"] },
+      { image: "cw-people", title: "Who’s coming?", body: "Add a person and a chair fills in around the table.", next: "See the menu", line: ["People", "1"] },
+      { image: "cw-food", title: "Order something", body: "Food is optional, and it’s ready to add before you arrive.", next: "Check out", line: ["Food", "Chicken with salad"] },
+      { image: "cw-pay-end", title: "Review and pay", body: "The whole booking and the full price are on one screen, right above the button.", next: "Complete order", line: ["Total", "83,02 €"] },
+      { image: "cw-done", title: "See you there", body: "Save the receipt as a PDF, or go back home.", next: "" },
+    ] },
+    { type: "filmstrip", plain: true, title: "Come for the wifi,", accent: "stay for the people", kicker: "Community", intro: "Working alone is the hard part of working remotely. The community side matches people by skills and interests, then helps them meet over a table.", screens: [
+      { image: "cw-welcome", title: "Welcome", body: "Join, log in, or continue as a guest.", alt: "Welcome screen with illustrated faces" },
+      { image: "cw-community", title: "Community", body: "Coworkers and events that fit you.", alt: "Community screen with coworkers and events" },
+      { image: "cw-fits", title: "Good matches", body: "People suggested by skills and interests.", alt: "List of suggested coworkers" },
+      { image: "cw-profile", title: "Profile", body: "Connect, or invite someone to cowork.", alt: "Coworker profile with posts" },
+      { image: "cw-about", title: "About", body: "Skills, interests, and availability for work.", alt: "Profile details with skills and interests" },
+      { image: "cw-inbox", title: "Inbox", body: "Conversations with your coworkers.", alt: "Message inbox" },
+      { image: "cw-chat", title: "Plan it in the chat", body: "A booking can be shared as a message.", alt: "Chat with a shared reservation" },
+    ] },
     {
       type: "architecture", title: "Information architecture",
       intro: "The app map connects discovery, reservations, community, and account tasks from a shared home screen.",
@@ -36,7 +62,7 @@ export const myCoworkCafe = {
       imageAlt: "My Cowork Cafe app information architecture diagram",
       imageDisplay: "natural",
     },
-    { type: "text", title: "Wireframing", body: "Early wireframes translated research findings into the first screen layouts and task flows before visual design.", image: image("Wireframes"), imageAlt: "My Cowork Cafe early mobile wireframes" },
+    { type: "wipe", group: "Design", title: "From blueprint", accent: "to cafe", kicker: "Wireframes", frame: "wide", start: 52, labels: ["Wireframe", "Final"], intro: "I drew the first layouts like a floor plan: where things go, before what they look like. Drag the line to move in.", items: [{ name: "Four app screens", before: "cw-blueprint-2", after: "cw-finished-2" }] },
     {
       type: "visual", title: "Visual style guide",
       intro: "A reusable design system established typography, color, controls, and spacing to keep the mobile app consistent as it grew.",
@@ -48,11 +74,6 @@ export const myCoworkCafe = {
         { title: "Color", body: "Primary blue and dark navy pair with green, red, orange, and neutral supporting colors." },
       ],
     },
-    { type: "product", title: "Registration", kicker: "01 · Get started", intro: "People can sign up, use Google or Facebook, or continue as a guest.", images: [{ src: image("Registration"), alt: "My Cowork Cafe onboarding, registration, and login screens", caption: "Registration" }] },
-    { type: "product", title: "Discover coworkers", kicker: "02 · Community", intro: "The community area helps people find coworkers and events matched to their interests and skills.", images: [{ src: image("Discover coworkers"), alt: "My Cowork Cafe coworker discovery screens", caption: "Discover coworkers" }] },
-    { type: "product", title: "User profile", kicker: "03 · Connections", intro: "Profiles let people share information, connect with other coworkers, and arrange a coworking session together. Direct messages help them grow their business network.", images: [{ src: image("User profile"), alt: "My Cowork Cafe user profile screens", caption: "User profile" }] },
-    { type: "product", title: "Reservation process", kicker: "04 · Booking", intro: "People can find a space, check its availability and details, then choose a date, time, table, and party size. They can add food and drinks, review payment, and confirm the reservation.", images: [{ src: image("Reservation process"), alt: "My Cowork Cafe reservation flow screens", caption: "Reservation process" }] },
-    { type: "text", title: "Redesign improvements", body: "User feedback revealed friction in login. I revised the flow, added guest access and Google sign-in, and improved the space details and checkout screens.", image: image("Redesign improvement"), imageAlt: "My Cowork Cafe before and after redesign comparisons" },
     { type: "text", title: "Accessibility", body: "The visual guide considers color contrast against WCAG 2.0. Icons, imagery, gestures, and motion help people navigate and understand actions." },
     { type: "text", title: "More than 30 screens", body: "The final design spans more than 30 screens across discovery, community, reservations, checkout, and account management.", image: image("Screens"), imageAlt: "Gallery of more than 30 My Cowork Cafe mobile screens" },
   ],

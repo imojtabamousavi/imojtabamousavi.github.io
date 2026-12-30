@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark" style="background-color: #0a0a0a; color-scheme: dark;">
+<html lang="en">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,17 +9,25 @@
             content="Portfolio of Mojtaba Mousavi, a Senior Product Designer creating thoughtful digital products, scalable design systems, and usable experiences."
         />
         <meta name="application-name" content="Mojtaba Mousavi" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://imojtabamousavi.github.io/" />
+        <meta property="og:title" content="Mojtaba Mousavi | Senior Product Designer" />
+        <meta property="og:description" content="I create thoughtful products and scalable experiences where beauty and usability work together." />
+        <meta property="og:image" content="https://imojtabamousavi.github.io/og.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
         <link rel="icon" type="image/svg+xml" href="/favicon.png" />
         <script>
             (function () {
                 try {
-                    var theme = localStorage.getItem("theme") || "dark";
+                    var theme = localStorage.getItem("theme") || "light";
                     var isDark = theme === "dark";
                     document.documentElement.classList.toggle("dark", isDark);
                     document.documentElement.style.backgroundColor = isDark ? "#0a0a0a" : "#fdfdfd";
                     document.documentElement.style.colorScheme = isDark ? "dark" : "light";
                 } catch (_) {
-                    document.documentElement.classList.add("dark");
+                    /* storage blocked: stay on the light default */
                 }
             })();
         </script>

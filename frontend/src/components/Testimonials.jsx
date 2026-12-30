@@ -1,9 +1,9 @@
-import { motion, useAnimationFrame, useInView, useMotionValue } from "framer-motion";
+import { motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion } from "framer-motion";
 import { Quote } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { testimonials } from "@/data/portfolio";
 
-const MAX_QUOTE_LENGTH = 300;
+const MAX_QUOTE_LENGTH = 310;
 const MARQUEE_DURATION = 65;
 
 function formatQuote(quote) {
@@ -11,7 +11,8 @@ function formatQuote(quote) {
     return quote;
   }
 
-  return `${quote.slice(0, MAX_QUOTE_LENGTH - 3).trimEnd()}...`;
+  // Stop at the last full sentence that fits, never mid-word.
+  return quote.slice(0, MAX_QUOTE_LENGTH).match(/^.*[.!?](?=\s)/)[0];
 }
 
 function getInitials(name) {
@@ -74,6 +75,7 @@ export default function Testimonials() {
     amount: 0.01,
   });
   const x = useMotionValue(0);
+  const reducedMotion = useReducedMotion();
   const [hasStartedMarquee, setHasStartedMarquee] = useState(false);
   const [dragLimit, setDragLimit] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
@@ -109,7 +111,7 @@ export default function Testimonials() {
   }, []);
 
   useAnimationFrame((_, delta) => {
-    if (!hasStartedMarquee || isDragging || isHovered || dragLimit <= 0) {
+    if (reducedMotion || !hasStartedMarquee || isDragging || isHovered || dragLimit <= 0) {
       return;
     }
 

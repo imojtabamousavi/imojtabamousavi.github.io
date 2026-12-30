@@ -33,7 +33,7 @@ export default function Contact() {
               transition={{ duration: 0.6 }}
               className="label-mono text-muted-foreground mb-6"
             >
-              05 — Contact
+              04 — Contact
             </motion.p>
 
             <motion.h2
