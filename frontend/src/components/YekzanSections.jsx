@@ -37,7 +37,7 @@ export function LifeModes({ section }) {
           {section.modes.map((m, i) => <button key={m.name} type="button" aria-pressed={i === active} onClick={() => setActive(i)} className={`${pill} ${i === active ? "border-transparent bg-foreground text-background" : "border-foreground/20 hover:border-foreground/60"}`}><span className="h-2.5 w-2.5 rounded-full" style={{ background: m.color }} />{m.name}</button>)}
         </div>
         <motion.div key={mode.name} aria-live="polite" initial={reduced ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
-          <p className="mt-9 font-heading text-6xl md:text-7xl font-medium tracking-[-0.05em]">{mode.share}%</p>
+          <p className="mt-9 font-heading text-5xl md:text-6xl font-medium tracking-[-0.05em]">{mode.share}%</p>
           <p className="mt-2 text-muted-foreground">{section.shareLabel}</p>
           <h3 className={`${h3} mt-8`}>{mode.persona}</h3>
           <p className="mt-1 text-sm text-muted-foreground">{mode.role}</p>
@@ -126,7 +126,7 @@ export function TapThrough({ section }) {
     <p className="case-prose mb-10">{section.intro}</p>
     <div className="yz-talk rounded-xl border border-border">
       <Fan items={section.order.map((id) => section.screens[id])} label={section.title} render={(s) => <Phone><img src={src(s.image)} alt={s.alt} draggable={false} /></Phone>}>
-        {(s) => <motion.p key={s.image} className="yz-say font-heading text-xl md:text-3xl font-medium tracking-tight" initial={reduced ? false : { opacity: 0, y: 14, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}>{s.say}</motion.p>}
+        {(s) => <motion.p key={s.image} className="yz-say font-heading text-xl md:text-[26px] font-medium tracking-tight" initial={reduced ? false : { opacity: 0, y: 14, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}>{s.say}</motion.p>}
       </Fan>
     </div>
   </>;
@@ -159,7 +159,7 @@ export function NightShift({ section }) {
     <div className="yz-sky" aria-hidden="true"><i className="yz-dusk" /><i className="yz-deep" /><i className="yz-stars" /><i className="yz-sun" /><i className="yz-moon" /></div>
     <div className="yz-night-text">
       <p className="yz-clock" aria-hidden="true">{label}</p>
-      <p className="mt-6 max-w-md text-lg leading-relaxed">{section.intro}</p>
+      <p className="mt-6 max-w-md text-base md:text-[17px] leading-relaxed">{section.intro}</p>
       <label htmlFor="yz-time" className="mt-10 block text-sm font-medium">Drag the time of day</label>
       <input id="yz-time" type="range" min="0" max="100" value={Math.round(night * 100)} aria-valuetext={label} onChange={(e) => { taken.current = true; setNight(e.target.value / 100); }} />
     </div>
@@ -174,7 +174,7 @@ export function Results({ section }) {
   return <>
     <dl className="grid gap-10 md:grid-cols-3">{section.items.map((x) => <div key={x.label} className="border-t border-foreground/25 pt-6">
       <dt className="sr-only">{x.label}</dt>
-      <dd><strong className="block font-heading text-5xl lg:text-6xl font-medium tracking-[-0.045em]">{x.value}</strong><span className="mt-4 block max-w-xs leading-relaxed text-muted-foreground">{x.label}</span></dd>
+      <dd><strong className="block font-heading text-4xl lg:text-5xl font-medium tracking-[-0.045em]">{x.value}</strong><span className="mt-4 block max-w-xs leading-relaxed text-muted-foreground">{x.label}</span></dd>
     </div>)}</dl>
   </>;
 }

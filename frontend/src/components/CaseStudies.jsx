@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { tiltProjectCards } from "@/lib/tiltProjectCards";
 import { caseStudies } from "@/data/caseStudies";
 
-function CaseStudyThumbnail({ study }) {
+export function CaseStudyThumbnail({ study }) {
   if (!study.thumbnail) return <div className="aspect-[16/10] flex flex-col items-center justify-center gap-3 text-white" style={{ backgroundColor: study.thumbnailBackground }}><span className="font-heading text-3xl md:text-4xl font-semibold">{study.title}</span><span className="text-sm text-white/60">{study.intro}</span></div>;
   if (study.coverLayers) return <div role="img" aria-label={study.thumbnailAlt} className="relative aspect-[16/10] overflow-hidden" style={{ backgroundColor: study.coverBackground }}>
     {study.coverLayers.map((src, i) => <img key={src} src={src} alt="" loading="lazy" className="tilt-layer absolute inset-0 block w-full h-full object-contain" style={{ "--depth": study.coverLayers.length === 1 ? 2 : i + 1 }} />)}
@@ -17,6 +17,10 @@ function CaseStudyThumbnail({ study }) {
   </div>;
 }
 
+export const PrivateCover = ({ slug }) => slug === "fretara"
+  ? <div className="fg-cover aspect-[16/10]" aria-hidden="true">{[24, 45, 55, 76].map(x => <span key={x} style={{ left: `${x}%` }} />)}<b><LockKeyhole className="w-6 h-6" /> Fretara</b></div>
+  : <div className="vg-cover aspect-[16/10]" aria-hidden="true"><i /><b><LockKeyhole className="w-6 h-6" /> VE Group</b></div>;
+
 export default function CaseStudies() {
   const grid = useRef(null);
   useEffect(() => tiltProjectCards(grid.current), []);
@@ -25,9 +29,13 @@ export default function CaseStudies() {
       <p className="label-mono text-muted-foreground mb-4">— Selected projects</p>
       <h2 className="font-heading font-medium tracking-[-0.03em] leading-[0.95] text-5xl sm:text-6xl mb-12 md:mb-16">Work, <span className="font-serif-display italic font-normal">in context.</span></h2>
       <div ref={grid} className="grid gap-6 md:grid-cols-2">
-        <a href="#project-fretara" aria-label="Fretara case study, password needed" className="tilt-card group block rounded-xl border border-border overflow-hidden bg-card transition-colors hover:bg-accent/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground md:col-span-2">
-          <div className="fg-cover aspect-[16/10] md:aspect-[16/6]" aria-hidden="true">{[24, 45, 55, 76].map(x => <span key={x} style={{ left: `${x}%` }} />)}<b><LockKeyhole className="w-6 h-6" /> Fretara</b></div>
+        <a href="#project-fretara" aria-label="Fretara case study, password needed" className="tilt-card group block rounded-xl border border-border overflow-hidden bg-card transition-colors hover:bg-accent/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground">
+          <PrivateCover slug="fretara" />
           <div className="p-6 md:p-8"><p className="label-mono text-muted-foreground mb-4">Private case study · 2026</p><div className="flex items-center justify-between gap-4"><h3 className="font-heading text-3xl md:text-4xl font-medium tracking-tight">Fretara</h3><ArrowUpRight aria-hidden="true" className="w-6 h-6" /></div><p className="text-muted-foreground leading-relaxed mt-3 max-w-lg">Password needed.</p></div>
+        </a>
+        <a href="#project-ve-group" aria-label="VE Group case study, password needed" className="tilt-card group block rounded-xl border border-border overflow-hidden bg-card transition-colors hover:bg-accent/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground">
+          <PrivateCover slug="ve-group" />
+          <div className="p-6 md:p-8"><p className="label-mono text-muted-foreground mb-4">Private case study · 2026</p><div className="flex items-center justify-between gap-4"><h3 className="font-heading text-3xl md:text-4xl font-medium tracking-tight">VE Group</h3><ArrowUpRight aria-hidden="true" className="w-6 h-6" /></div><p className="text-muted-foreground leading-relaxed mt-3 max-w-lg">Password needed.</p></div>
         </a>
         {caseStudies.map(study => <a key={study.slug} href={`#project-${study.slug}`} aria-label={`${study.title} case study`} className="tilt-card group block rounded-xl border border-border overflow-hidden bg-card transition-colors hover:bg-accent/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground">
           <CaseStudyThumbnail study={study} />

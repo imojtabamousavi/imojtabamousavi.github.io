@@ -423,3 +423,24 @@ html {
 .fg-label :focus-visible{outline:2px solid #1939b7;outline-offset:2px}#fg-msg{font-size:14px;margin-top:14px;min-height:24px}#fg-msg svg{display:inline;width:14px;vertical-align:-2px;margin-right:2px}#fg-msg a{text-decoration:underline;color:#1939b7}
 .fg-cover{position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,#1939b7 0 22px,#142f9b 22px 26px,#1b3fc9 26px 48px,#2347d3 48px 52px)}.fg-cover::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;translate:-50%;background:#0c1c66}
 .fg-cover>span{position:absolute;top:0;bottom:0;width:9px;border-radius:5px;background:linear-gradient(90deg,#8d9ac9,#e9eeff 45%,#7a87b8)}.fg-cover>b{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;display:flex;align-items:center;gap:12px;background:#fff;color:#10142b;border-radius:5px;padding:16px 26px;font:500 clamp(22px,2.4vw,34px)/1 var(--font-heading);letter-spacing:-.03em;box-shadow:0 18px 36px -14px #000a}
+
+/* VE Group: building-site entrance */
+.vg{position:fixed;inset:0;z-index:60;display:grid;place-items:center;overflow:hidden;background:linear-gradient(#ffd83d,#ffeaa0 62%);--g:clamp(110px,20vh,190px)}.vg[data-open]{pointer-events:none}
+.vg-hills{position:absolute;left:-5%;right:-5%;bottom:var(--g);height:26vh;background:#f0b90b;clip-path:polygon(0 60%,9% 42%,20% 55%,34% 12%,46% 48%,60% 30%,72% 58%,86% 22%,100% 50%,100% 100%,0 100%)}
+.vg-fence{position:absolute;inset:auto 0 var(--g);height:15vh;border-top:5px solid #6d737d;background:repeating-linear-gradient(90deg,#6d737d 0 6px,transparent 6px 150px),repeating-linear-gradient(45deg,#6d737d55 0 1.5px,transparent 1.5px 13px),repeating-linear-gradient(-45deg,#6d737d55 0 1.5px,transparent 1.5px 13px)}
+.vg-ground{position:absolute;inset:auto 0 0;height:var(--g);background:#30343b;border-top:7px solid #23262c}
+.vg-sign{border-radius:12px;border:7px solid #15171b;margin-bottom:12vh}.vg-sign button{background:#15171b}.vg-sign :focus-visible{outline-color:#15171b}.vg-sign #fg-msg a{color:#15171b}
+.vg-post{position:absolute;left:clamp(14px,8vw,130px);bottom:calc(var(--g) - 40px);width:clamp(34px,4vw,58px);height:clamp(120px,19vh,180px);border-radius:8px 8px 0 0;background:linear-gradient(90deg,#c8161d,#f03a3f 45%,#a90f16);z-index:3}.vg-post>b{position:absolute;left:50%;top:-20px;width:22px;height:22px;translate:-50% 0;border-radius:50%;background:#e2262c;border:4px solid #23262c;transition:background .3s}.vg-post>b[data-on]{background:#33c15a}
+.vg-post>i{position:absolute;left:30%;top:24px;width:100vw;height:clamp(20px,2.7vh,28px);border-radius:0 14px 14px 0;transform-origin:14px 50%;background:repeating-linear-gradient(115deg,#fff 0 58px,#e2262c 58px 116px);box-shadow:0 8px 14px -6px #0006}
+.vg-cover{position:relative;overflow:hidden;background:linear-gradient(#ffd83d,#ffe88f 74%,#30343b 74%)}.vg-cover::before{content:"";position:absolute;left:7%;bottom:14%;width:8%;height:34%;border-radius:5px 5px 0 0;background:linear-gradient(90deg,#c8161d,#f03a3f 45%,#a90f16)}.vg-cover>i{position:absolute;left:10%;right:-4%;bottom:36%;height:7%;background:repeating-linear-gradient(115deg,#fff 0 34px,#e2262c 34px 68px);transform-origin:8px 50%;transition:rotate .6s cubic-bezier(.3,.8,.3,1);box-shadow:0 5px 9px -4px #0006}.group:hover .vg-cover>i{rotate:-9deg}
+.vg-cover>b{position:absolute;left:0;right:0;top:15%;margin:auto;width:max-content;display:flex;align-items:center;gap:12px;background:#fff;color:#15171b;border:5px solid #15171b;border-radius:9px;padding:14px 24px;font:500 clamp(22px,2.4vw,34px)/1 var(--font-heading);letter-spacing:-.03em}
+@media(max-height:720px){.vg-sign{margin-bottom:0}}
+@media(prefers-reduced-motion:reduce){.vg-cover>i{transition:none}.group:hover .vg-cover>i{rotate:0deg}}
+
+/* Case studies use one plain heading font, no italic serif (Mojtaba's choice). */
+main:has(>article){--font-serif:var(--font-heading)}
+main:has(>article) :is(h1,h2,h3) em,main:has(>article) .font-serif-display{font-family:inherit!important;font-style:normal!important;font-weight:inherit!important;font-size:inherit!important;letter-spacing:inherit!important}
+main:has(>article) .cw-shop{font-style:normal;font-weight:500}
+
+/* Case studies are a little narrower than the homepage, so pictures fit on a laptop screen. */
+main:has(>article)+footer>div{max-width:1200px!important}

@@ -52,7 +52,7 @@ export function Wipe({ section }) {
   const item = section.items[active];
   const phone = section.frame === "phone";
   const stage = <WipeStage key={item.before} name={item.name} before={item.before} after={item.after} labels={section.labels} start={section.start} className={phone ? "" : section.frame === "wide" ? "is-wide" : "is-window"} />;
-  const words = <div aria-live="polite">{item.title && <h3 className={h3}>{item.title}</h3>}{item.body && <p className="mt-4 max-w-xl text-lg leading-relaxed text-foreground/80">{item.body}</p>}</div>;
+  const words = <div aria-live="polite">{item.title && <h3 className={h3}>{item.title}</h3>}{item.body && <p className="mt-4 max-w-xl text-base md:text-[17px] leading-relaxed text-foreground/80">{item.body}</p>}</div>;
   return <>
     <p className="case-prose mb-10">{section.intro}</p>
     {phone ? <div className="ci-panel ci-split rounded-xl border border-border" style={{ "--tint": section.tint }}>
@@ -119,7 +119,7 @@ export function ProductDeck({ section }) {
         </motion.div>
       </AnimatePresence>
     </div>
-    <div aria-live="polite" className="mt-8"><h3 className={h3}>{p.title}</h3><p className="mt-3 max-w-2xl text-lg leading-relaxed text-foreground/80">{p.body}</p></div>
+    <div aria-live="polite" className="mt-8"><h3 className={h3}>{p.title}</h3><p className="mt-3 max-w-2xl text-base md:text-[17px] leading-relaxed text-foreground/80">{p.body}</p></div>
   </>;
 }
 
@@ -199,7 +199,7 @@ export function BookTable({ section }) {
       </Phone></div>
       <div className="cw-words">
         <div className="cw-steps" role="group" aria-label="Booking steps">{section.steps.map((x, i) => <button key={x.image} type="button" aria-label={x.title} aria-current={i === step ? "step" : undefined} onClick={() => go(i)} className={i <= step ? "is-done" : ""} />)}</div>
-        <div aria-live="polite" className="cw-copy"><h3 className={h3}>{s.title}</h3><p className="mt-4 text-lg leading-relaxed">{s.body}</p></div>
+        <div aria-live="polite" className="cw-copy"><h3 className={h3}>{s.title}</h3><p className="mt-4 text-base md:text-[17px] leading-relaxed">{s.body}</p></div>
         <div className="flex gap-2">
           <button type="button" aria-label="Previous step" disabled={!step} onClick={() => go(step - 1)} className="yz-arrow"><ArrowLeft className="h-5 w-5" /></button>
           <button type="button" onClick={() => go(step === last ? 0 : step + 1)} className="cw-next">{step === last ? "Book again" : s.next}</button>

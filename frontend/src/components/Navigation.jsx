@@ -31,7 +31,7 @@ export default function Navigation({ detailPage = false }) {
           : "bg-transparent"
       }`}
     >
-      <div className="relative z-20 max-w-[1400px] mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
+      <div className={`relative z-20 ${detailPage ? "max-w-[1200px]" : "max-w-[1400px]"} mx-auto px-6 md:px-10 h-16 flex items-center justify-between`}>
         <a
           href="#intro"
           data-testid="nav-logo"
