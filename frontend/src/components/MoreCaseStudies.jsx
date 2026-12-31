@@ -4,7 +4,7 @@ import { caseStudies } from "@/data/caseStudies";
 import { tiltProjectCards } from "@/lib/tiltProjectCards";
 import { CaseStudyThumbnail, PrivateCover } from "./CaseStudies";
 
-const all = [{ slug: "fretara", title: "Fretara", locked: true }, { slug: "ve-group", title: "VE Group", locked: true }, ...caseStudies];
+const all = [{ slug: "radepa", title: "Radepa", locked: true }, { slug: "fretara", title: "Fretara", locked: true }, { slug: "ve-group", title: "VE Group", locked: true }, ...caseStudies];
 
 // The same ending on every case study: the next two projects, and a way back to all of them.
 export default function MoreCaseStudies({ current }) {

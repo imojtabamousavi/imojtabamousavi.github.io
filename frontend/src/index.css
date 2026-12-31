@@ -444,3 +444,10 @@ main:has(>article) .cw-shop{font-style:normal;font-weight:500}
 
 /* Case studies are a little narrower than the homepage, so pictures fit on a laptop screen. */
 main:has(>article)+footer>div{max-width:1200px!important}
+
+/* Radepa: lock page and cover */
+.rg{position:fixed;inset:0;z-index:60;display:grid;place-items:center;overflow:hidden;background:#f6b8d0}.rg[data-open]{pointer-events:none}.rg-card{border-radius:0;margin-bottom:22vh;z-index:2}.rg-card button,.rg-card input{border-radius:0}.rg-card button{background:#101014}.rg-card :focus-visible{outline-color:#101014}.rg-card #fg-msg a{color:#101014}
+.rg-crew{position:absolute;left:0;right:0;bottom:-6px;display:flex;align-items:flex-end;justify-content:center;gap:1.2vw}.rg-crew svg{width:min(15vw,21vh);overflow:visible}.rg-crew svg:nth-child(2n){width:min(11vw,15vh)}.rg-crew svg:nth-child(3){width:min(21vw,27vh)}.rg-lids{opacity:0;transition:opacity .16s}.rg-lids[data-shut]{opacity:1}
+.rd-cover{position:relative;overflow:hidden;background:#f6b8d0}.rd-cover>div{position:absolute;left:0;right:0;bottom:-3%;display:flex;align-items:flex-end;justify-content:center;gap:2%}.rd-cover>div svg{width:15%;overflow:visible;transition:translate .35s cubic-bezier(.3,1.6,.5,1)}.rd-cover>div svg:nth-child(2n){width:11%}.rd-cover>div svg:nth-child(3){width:22%}.group:hover .rd-cover>div svg{translate:0 -9%}.group:hover .rd-cover>div svg:nth-child(2n){translate:0 -20%}
+.rd-cover>b{position:absolute;left:0;right:0;top:13%;margin:auto;width:max-content;display:flex;align-items:center;gap:12px;background:#101014;color:#f4efd9;padding:15px 25px;font:500 clamp(22px,2.4vw,34px)/1 var(--font-heading);letter-spacing:-.03em}
+@media(prefers-reduced-motion:reduce){.rd-cover>div svg{transition:none!important;translate:0 0!important}}

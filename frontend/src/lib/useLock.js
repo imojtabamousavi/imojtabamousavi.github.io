@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useAnimationControls, useReducedMotion } from "framer-motion";
 
 // Private case studies are stored encrypted and opened in the browser with the password.
-const boxes = { fretara: { file: () => import("@/data/fretara.locked.js"), key: "__fretaraCase" }, ve: { file: () => import("@/data/ve.locked.js"), key: "__veCase" } };
+const boxes = { fretara: { file: () => import("@/data/fretara.locked.js"), key: "__fretaraCase" }, ve: { file: () => import("@/data/ve.locked.js"), key: "__veCase" }, radepa: { file: () => import("@/data/radepa.locked.js"), key: "__radepaCase" } };
 const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function unlock(name, password) {
   const { file, key: slot } = boxes[name];

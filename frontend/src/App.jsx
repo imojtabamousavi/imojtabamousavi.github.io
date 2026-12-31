@@ -11,6 +11,7 @@ import CaseStudies from "./components/CaseStudies";
 import CaseStudyPage from "./components/CaseStudyPage";
 import FretaraGate from "./components/FretaraGate";
 import VeGate from "./components/VeGate";
+import RadepaGate from "./components/RadepaGate";
 import { caseStudies } from "./data/caseStudies";
 import { MotionConfig } from "framer-motion";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -39,7 +40,7 @@ function App() {
       <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-background text-foreground antialiased grain font-body" data-testid="app-root">
         <Navigation detailPage={Boolean(slug)} />
-        {slug === "fretara" ? <FretaraGate /> : slug === "ve-group" ? <VeGate /> : slug ? <CaseStudyPage study={study} /> : <main>
+        {slug === "fretara" ? <FretaraGate /> : slug === "ve-group" ? <VeGate /> : slug === "radepa" ? <RadepaGate /> : slug ? <CaseStudyPage study={study} /> : <main>
           <Hero />
           <CaseStudies />
           <Work />
